@@ -1,0 +1,82 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Setup Node
+      run: npm install
+    - name: Descrever Soma
+      id: descrever-soma
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Descrever Soma
+        setup-command: ''
+        command: npx jest descreverSoma.test.js
+        timeout: 10
+        max-score: 2
+    - name: Verificar Palavra
+      id: verificar-palavra
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Verificar Palavra
+        setup-command: ''
+        command: npx jest verificarPalavra.test.js
+        timeout: 10
+        max-score: 2
+    - name: Calcular Desconto
+      id: calcular-desconto
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Calcular Desconto
+        setup-command: ''
+        command: npx jest calcularDesconto.test.js
+        timeout: 10
+        max-score: 2
+    - name: Converter Moeda
+      id: converter-moeda
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Converter Moeda
+        setup-command: ''
+        command: npx jest converterMoeda.test.js
+        timeout: 10
+        max-score: 2
+    - name: Calcular Multa
+      id: calcular-multa
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Calcular Multa
+        setup-command: ''
+        command: npx jest calcularMulta.test.js
+        timeout: 10
+        max-score: 2
+    - name: Lancar Dados
+      id: lancar-dados
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Lancar Dados
+        setup-command: ''
+        command: npx jest lancarDados.test.js
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        DESCREVER-SOMA_RESULTS: "${{steps.descrever-soma.outputs.result}}"
+        VERIFICAR-PALAVRA_RESULTS: "${{steps.verificar-palavra.outputs.result}}"
+        CALCULAR-DESCONTO_RESULTS: "${{steps.calcular-desconto.outputs.result}}"
+        CONVERTER-MOEDA_RESULTS: "${{steps.converter-moeda.outputs.result}}"
+        CALCULAR-MULTA_RESULTS: "${{steps.calcular-multa.outputs.result}}"
+        LANCAR-DADOS_RESULTS: "${{steps.lancar-dados.outputs.result}}"
+      with:
+        runners: descrever-soma,verificar-palavra,calcular-desconto,converter-moeda,calcular-multa,lancar-dados

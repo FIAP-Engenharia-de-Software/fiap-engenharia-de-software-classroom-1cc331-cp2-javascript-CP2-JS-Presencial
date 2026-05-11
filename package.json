@@ -1,0 +1,11 @@
+{
+  "name": "avaliacao-javascript-fiap",
+  "version": "1.0.0",
+  "description": "Avaliação de JavaScript – FIAP Engenharia de Software",
+  "scripts": {
+    "test": "jest --no-coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
